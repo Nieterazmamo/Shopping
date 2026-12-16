@@ -1,0 +1,123 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:ShoppingListApp.ViewModels"
+             xmlns:models="clr-namespace:ShoppingListApp.Models"
+             xmlns:controls="clr-namespace:ShoppingListApp.Controls"
+             x:Class="ShoppingListApp.MainPage"
+             x:DataType="vm:ShoppingViewModel"
+             Title="Lista zakupów"
+             BackgroundColor="#FFFFFF">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="12" Spacing="10">
+
+            <HorizontalStackLayout Spacing="8">
+                <Button Text="Eksportuj"
+                        BackgroundColor="#2563EB"
+                        TextColor="#FFFFFF"
+                        Clicked="OnExportClicked" />
+                <Button Text="Importuj"
+                        BackgroundColor="#2563EB"
+                        TextColor="#FFFFFF"
+                        Clicked="OnImportClicked" />
+            </HorizontalStackLayout>
+
+            <HorizontalStackLayout Spacing="8" VerticalOptions="Center">
+                <Label Text="Sklep:"
+                       TextColor="#111111"
+                       FontAttributes="Bold"
+                       VerticalOptions="Center" />
+                <Picker ItemsSource="{Binding StoreFilters}"
+                        SelectedItem="{Binding SelectedStoreFilter}"
+                        TextColor="#111111"
+                        TitleColor="#4B5563"
+                        BackgroundColor="#F9FAFB"
+                        WidthRequest="160" />
+            </HorizontalStackLayout>
+
+            <Grid ColumnDefinitions="*, Auto" ColumnSpacing="6">
+                <Entry Grid.Column="0"
+                       x:Name="CategoryEntry"
+                       Placeholder="Nowa kategoria (np. Pieczywo)"
+                       TextColor="#111111"
+                       PlaceholderColor="#6B7280"
+                       BackgroundColor="#F9FAFB" />
+                <Button Grid.Column="1"
+                        Text="Dodaj kat."
+                        BackgroundColor="#2563EB"
+                        TextColor="#FFFFFF"
+                        Clicked="OnAddCategoryClicked" />
+            </Grid>
+
+            <Border Padding="10"
+                    StrokeShape="RoundRectangle 8"
+                    BackgroundColor="#F9FAFB"
+                    Stroke="#CBD5E1">
+                <VerticalStackLayout Spacing="8">
+                    <Entry x:Name="ProductNameEntry"
+                           Placeholder="Nazwa produktu"
+                           TextColor="#111111"
+                           PlaceholderColor="#6B7280"
+                           BackgroundColor="#FFFFFF" />
+                    <Grid ColumnDefinitions="*, *" ColumnSpacing="6">
+                        <Entry Grid.Column="0"
+                               x:Name="QuantityEntry"
+                               Placeholder="Ilość"
+                               Keyboard="Numeric"
+                               Text="1"
+                               TextColor="#111111"
+                               PlaceholderColor="#6B7280"
+                               BackgroundColor="#FFFFFF" />
+                        <Picker Grid.Column="1"
+                                x:Name="UnitPicker"
+                                ItemsSource="{Binding Units}"
+                                SelectedIndex="0"
+                                TextColor="#111111"
+                                TitleColor="#4B5563"
+                                BackgroundColor="#FFFFFF" />
+                    </Grid>
+                    <Grid ColumnDefinitions="*, *" ColumnSpacing="6">
+                        <Picker Grid.Column="0"
+                                x:Name="CategoryPicker"
+                                ItemsSource="{Binding Categories}"
+                                ItemDisplayBinding="{Binding Name}"
+                                TextColor="#111111"
+                                TitleColor="#4B5563"
+                                BackgroundColor="#FFFFFF" />
+                        <Picker Grid.Column="1"
+                                x:Name="StorePicker"
+                                ItemsSource="{Binding Stores}"
+                                SelectedIndex="0"
+                                TextColor="#111111"
+                                TitleColor="#4B5563"
+                                BackgroundColor="#FFFFFF" />
+                    </Grid>
+                    <HorizontalStackLayout Spacing="6">
+                        <CheckBox x:Name="OptionalCheckBox" Color="#2563EB" />
+                        <Label Text="Produkt opcjonalny"
+                               TextColor="#111111"
+                               VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+                    <Button Text="Dodaj produkt"
+                            BackgroundColor="#16A34A"
+                            TextColor="#FFFFFF"
+                            FontAttributes="Bold"
+                            Clicked="OnAddProductClicked" />
+                </VerticalStackLayout>
+            </Border>
+
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding DisplayedCategories}">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="models:Category">
+                        <controls:CategoryView ProductPurchasedToggled="OnPurchasedToggled"
+                                               ProductQuantityChanged="OnQuantityChanged"
+                                               ProductDeleteRequested="OnDeleteRequested"
+                                               ProductSaved="OnSaved" />
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

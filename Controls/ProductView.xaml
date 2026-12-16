@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:ShoppingListApp.Models"
+             x:Class="ShoppingListApp.Controls.ProductView"
+             x:DataType="models:Product">
+
+    <Border Padding="8" Margin="0,2" StrokeShape="RoundRectangle 6" BackgroundColor="#FFFFFF" Stroke="#CCCCCC">
+        <Border.Triggers>
+            <DataTrigger TargetType="Border" Binding="{Binding IsPurchased}" Value="True">
+                <Setter Property="Opacity" Value="0.5" />
+                <Setter Property="BackgroundColor" Value="#EAEAEA" />
+            </DataTrigger>
+        </Border.Triggers>
+
+        <Grid ColumnDefinitions="Auto, *, Auto, Auto" ColumnSpacing="6">
+            <CheckBox Grid.Column="0" IsChecked="{Binding IsPurchased}" CheckedChanged="OnCheckChanged" Color="#2563EB" />
+
+            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                <HorizontalStackLayout Spacing="6">
+                    <Label Text="{Binding Name}" FontAttributes="Bold" TextColor="#111111">
+                        <Label.Triggers>
+                            <DataTrigger TargetType="Label" Binding="{Binding IsPurchased}" Value="True">
+                                <Setter Property="TextDecorations" Value="Strikethrough" />
+                            </DataTrigger>
+                        </Label.Triggers>
+                    </Label>
+                    <Label Text="[Opcjonalny]" TextColor="#D97706" FontAttributes="Bold" FontSize="12" IsVisible="{Binding IsOptional}" />
+                </HorizontalStackLayout>
+                <Label Text="{Binding Store, StringFormat='Sklep: {0}'}" FontSize="12" TextColor="#4B5563" />
+            </VerticalStackLayout>
+
+            <HorizontalStackLayout Grid.Column="2" Spacing="4" VerticalOptions="Center">
+                <Button Text="-" WidthRequest="34" HeightRequest="34" Padding="0" BackgroundColor="#E5E7EB" TextColor="#111111" Clicked="OnMinusClicked" />
+                <Entry Text="{Binding Quantity}" Keyboard="Numeric" WidthRequest="48" HorizontalTextAlignment="Center" TextColor="#111111" BackgroundColor="#F9FAFB" Completed="OnQuantityChanged" />
+                <Button Text="+" WidthRequest="34" HeightRequest="34" Padding="0" BackgroundColor="#E5E7EB" TextColor="#111111" Clicked="OnPlusClicked" />
+                <Label Text="{Binding Unit}" VerticalOptions="Center" TextColor="#111111" />
+            </HorizontalStackLayout>
+
+            <Button Grid.Column="3" Text="X" WidthRequest="34" HeightRequest="34" Padding="0" BackgroundColor="#DC2626" TextColor="#FFFFFF" Clicked="OnDeleteClicked" />
+        </Grid>
+    </Border>
+</ContentView>

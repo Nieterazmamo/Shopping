@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:ShoppingListApp.ViewModels"
+             xmlns:models="clr-namespace:ShoppingListApp.Models"
+             x:Class="ShoppingListApp.RecipesPage"
+             x:DataType="vm:ShoppingViewModel"
+             Title="Przepisy"
+             BackgroundColor="#FFFFFF">
+
+    <ScrollView BackgroundColor="#FFFFFF">
+        <VerticalStackLayout Padding="12" Spacing="10" BackgroundColor="#FFFFFF">
+
+            <Label Text="Dodaj nowy przepis"
+                   TextColor="#111111"
+                   FontAttributes="Bold"
+                   FontSize="16" />
+
+            <Entry x:Name="TitleEntry"
+                   Placeholder="Nazwa przepisu"
+                   TextColor="#111111"
+                   PlaceholderColor="#6B7280"
+                   BackgroundColor="#F3F4F6" />
+
+            <Editor x:Name="IngredientsEditor"
+                    HeightRequest="90"
+                    TextColor="#111111"
+                    PlaceholderColor="#6B7280"
+                    BackgroundColor="#F3F4F6"
+                    Placeholder="Każdy składnik w nowej linii: Nazwa;Ilość;Jednostka;Kategoria&#10;np. Mleko;0.25;l;Nabiał" />
+
+            <Button Text="Zapisz przepis"
+                    BackgroundColor="#2563EB"
+                    TextColor="#FFFFFF"
+                    FontAttributes="Bold"
+                    Clicked="OnAddRecipeClicked" />
+
+            <Label Text="Przepisy"
+                   TextColor="#111111"
+                   FontAttributes="Bold"
+                   FontSize="16"
+                   Margin="0,10,0,0" />
+
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Recipes}" Spacing="10">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="models:Recipe">
+                        <Border Padding="12"
+                                StrokeShape="RoundRectangle 8"
+                                BackgroundColor="#E5E7EB"
+                                Stroke="#9CA3AF">
+                            <VerticalStackLayout Spacing="6" BackgroundColor="#E5E7EB">
+                                <Label Text="{Binding Title}"
+                                       TextColor="#000000"
+                                       FontAttributes="Bold"
+                                       FontSize="17" />
+
+                                <VerticalStackLayout BindableLayout.ItemsSource="{Binding Ingredients}" Spacing="2">
+                                    <BindableLayout.ItemTemplate>
+                                        <DataTemplate x:DataType="models:Ingredient">
+                                            <Label TextColor="#111111" FontSize="14">
+                                                <Label.Text>
+                                                    <MultiBinding StringFormat="• {0}: {1} {2} ({3})">
+                                                        <Binding Path="Name" />
+                                                        <Binding Path="Quantity" />
+                                                        <Binding Path="Unit" />
+                                                        <Binding Path="CategoryName" />
+                                                    </MultiBinding>
+                                                </Label.Text>
+                                            </Label>
+                                        </DataTemplate>
+                                    </BindableLayout.ItemTemplate>
+                                </VerticalStackLayout>
+
+                                <Button Text="Dodaj składniki do listy"
+                                        BackgroundColor="#15803D"
+                                        TextColor="#FFFFFF"
+                                        FontAttributes="Bold"
+                                        Margin="0,4,0,0"
+                                        Clicked="OnImportIngredientsClicked"
+                                        CommandParameter="{Binding .}" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
